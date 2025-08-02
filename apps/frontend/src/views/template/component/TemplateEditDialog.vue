@@ -25,11 +25,27 @@ export default {
   },
   methods: {
     handleCloseDialog(done) {
-      const isConfirmed = confirm('저장하지 않은 작업은 저장되지 않습니다. 정말 나가시겠습니까?')
-      if (isConfirmed) {
-        this.$emit('update:dialogFormVisible', false) // 부모에게 상태 변경을 알림
-        done() // 다이얼로그 닫기
-      }
+      // $confirm로 확인 메시지 띄우기
+      this.$confirm('저장하지 않은 작업은 저장되지 않습니다. 정말 나가시겠습니까?', 'Warning', {
+        confirmButtonText: 'OK',
+        cancelButtonText: 'Cancel',
+        type: 'warning'
+      })
+        .then(() => {
+          // OK 버튼 클릭 시 다이얼로그 닫기
+          this.$emit('update:dialogFormVisible', false)// 부모에게 상태 변경을 알림
+          done()
+          this.$message({
+            type: 'warning',
+            message: '작업 나가기'
+          })
+        })
+        .catch(() => {
+          this.$message({
+            type: 'info',
+            message: '작업 계속'
+          })
+        })
     }
   }
 }
