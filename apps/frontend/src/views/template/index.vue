@@ -1,16 +1,45 @@
 <template>
   <div class="app-container documentation-container">
-    <a class="document-btn" target="_blank" href="https://panjiachen.gitee.io/vue-element-admin-site/zh/">양식1</a>
-    <a class="document-btn" target="_blank" href="https://panjiachen.gitee.io/vue-element-admin-site/zh/">양식2</a>
-    <a class="document-btn" target="_blank" href="https://panjiachen.gitee.io/vue-element-admin-site/zh/">양식3</a>
-    <a class="document-btn" target="_blank" href="https://panjiachen.gitee.io/vue-element-admin-site/zh/">양식4</a>
-    <a class="document-btn" target="_blank" href="https://panjiachen.gitee.io/vue-element-admin-site/zh/">양식5</a>
+    <UploadFile />
+    <TemplateCard :list="list" />
   </div>
 </template>
 
 <script>
+import UploadFile from '@/components/Upload/UploadFile.vue'
+import TemplateCard from '@/components/Template/TemplateCard.vue'
 
+export default {
+  name: 'UploadExcel',
+  components: { TemplateCard, UploadFile },
+  data() {
+    return {
+      list: [
+        { title: 'Document 1', desc: 'Description for Document 1' },
+        { title: 'Document 2', desc: 'Description for Document 2' },
+        { title: 'Document 3', desc: 'Description for Document 3' }
+      ]
+    }
+  },
+  methods: {
+    beforeUpload(file) {
+      const isLt1M = file.size / 1024 / 1024 < 1
+      if (isLt1M) {
+        return true
+      }
 
+      this.$message({
+        message: 'Please do not upload files larger than 1MB in size.',
+        type: 'warning'
+      })
+      return false
+    },
+    handleSuccess({ results, header }) {
+      this.tableData = results
+      this.tableHeader = header
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -19,19 +48,5 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-
-  .document-btn {
-    flex-shrink: 0;
-    display: block;
-    cursor: pointer;
-    background: black;
-    color: white;
-    height: 60px;
-    padding: 0 16px;
-    margin: 16px;
-    line-height: 60px;
-    font-size: 20px;
-    text-align: center;
-  }
 }
 </style>

@@ -96,6 +96,18 @@ export const constantRoutes = [
     ]
   },
   {
+    path: '/generate',
+    component: Layout,
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/generate/index'),
+        name: 'template',
+        meta: { title: '문서 생성', icon: 'documentation', affix: true }
+      }
+    ]
+  },
+  {
     path: '/documentation',
     component: Layout,
     children: [
