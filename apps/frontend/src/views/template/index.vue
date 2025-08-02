@@ -38,7 +38,7 @@ export default {
       if (file && fileExtension !== 'hwp') {
         this.$message({
           message: '현재는 hwp 파일만 지원중입니다.',
-          type: 'warning'
+          type: 'error'
         })
         this.$refs.upload.handleRemove(file)
         return false
@@ -48,9 +48,8 @@ export default {
       if (!isLt2MB) {
         this.$message({
           message: '1회 최대 업로드 가능 용량: 2000KB',
-          type: 'warning'
+          type: 'error'
         })
-        // onRemove를 호출하여 파일을 삭제
         this.$refs.upload.handleRemove(file)
         return false
       }
