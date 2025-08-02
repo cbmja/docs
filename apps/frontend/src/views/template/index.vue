@@ -4,10 +4,13 @@
       ref="upload"
       class="upload-demo"
       action="https://jsonplaceholder.typicode.com/posts/"
-      :auto-upload="false">
-      <el-button slot="trigger" size="small" type="primary">문서 선택</el-button>
-      <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">양식 저장</el-button>
-      <div class="el-upload__tip" slot="tip">jpg/png files with a size less than 500kb</div>
+      :auto-upload="false"
+      :on-change="handleCheckFile"
+      :multiple="true"
+    >
+    <el-button slot="trigger" size="small" type="primary">문서 선택</el-button>
+    <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">양식 저장</el-button>
+      <div class="el-upload__tip" slot="tip">allowed file types: <em style="color: blue;">hwp</em> </div>
     </el-upload>
     <TemplateCard :list="list" />
   </div>
@@ -25,29 +28,34 @@ export default {
         { title: 'Document 1', desc: 'Description for Document 1' },
         { title: 'Document 2', desc: 'Description for Document 2' },
         { title: 'Document 3', desc: 'Description for Document 3' }
-      ]
+      ],
+      uploadData: {
+        fileList: []
+      }
     }
   },
   methods: {
-    beforeUpload(file) {
-      const isLt1M = file.size / 1024 / 1024 < 1
-      if (isLt1M) {
-        return true
+    handleCheckFile(file) { // 파일 선택시 유효성 검사
+      const fileExtension = file.name.split('.').pop().toLowerCase()
+      if (file && fileExtension !== 'hwp') {
+        this.$message({
+          message: '현재는 hwp 파일만 지원중입니다.',
+          type: 'warning'
+        })
+        this.uploadData.fileList.pop(file)
       }
-
-      this.$message({
-        message: 'Please do not upload files larger than 1MB in size.',
-        type: 'warning'
-      })
-      return false
+      const isLt500KB = file.size / 1024 / 1024 < 2 // 파일 크기 제한: 2000KB
+      if (!isLt500KB) {
+        this.$message({
+          message: '1회 최대 업로드 가능 용량: 500kb',
+          type: 'warning'
+        })
+        this.uploadData.fileList.pop(file)
+      }
     },
-    submitUpload() {
+    submitUpload() { // 파일 업로드 처리
       this.$refs.upload.submit()
       console.log('upload')
-    },
-    handleSuccess({ results, header }) {
-      this.tableData = results
-      this.tableHeader = header
     }
   }
 }
