@@ -1,10 +1,12 @@
 <template>
   <div class="upload-container">
     <el-upload
+      v-if="fileName === 'please upload file'"
       :data="dataObj"
       :multiple="false"
       :show-file-list="false"
       :on-success="handleUploadSuccess"
+      :on-change="handleFileChange"
       class="file-uploader"
       drag
       action="https://httpbin.org/post"
@@ -14,6 +16,16 @@
         allowed types: <em> hwp</em>
       </div>
     </el-upload>
+
+    <div v-if="fileName !== 'please upload file'" class="el-upload__text">
+      <el-button icon="el-icon-refresh" type="danger" @click="handleRefreshFile">
+        파일 변경
+      </el-button>
+      <el-button icon="el-icon-s-promotion" type="primary">
+        업로드
+      </el-button>
+    </div>
+    <p>파일명: <em style="color: blue;">{{ fileName }}</em></p>
   </div>
 </template>
 
@@ -31,7 +43,8 @@ export default {
   data() {
     return {
       tempUrl: '',
-      dataObj: { token: '', key: '' }
+      dataObj: { token: '', key: '' },
+      fileName: 'please upload file'
     }
   },
   computed: {
@@ -42,6 +55,15 @@ export default {
   methods: {
     emitInput(val) {
       this.$emit('input', val)
+    },
+    handleFileChange(file, fileList) {
+      // 파일이 선택될 때마다 파일명 업데이트
+      this.fileName = file.name
+      console.log('dasfasd')
+      console.log(this.fileName)
+    },
+    handleRefreshFile() {
+      this.fileName = 'please upload file'
     },
     handleUploadSuccess(file) {
       this.emitInput(file.files.file)
