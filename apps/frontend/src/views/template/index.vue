@@ -28,30 +28,33 @@ export default {
         { title: 'Document 1', desc: 'Description for Document 1' },
         { title: 'Document 2', desc: 'Description for Document 2' },
         { title: 'Document 3', desc: 'Description for Document 3' }
-      ],
-      uploadData: {
-        fileList: []
-      }
+      ]
     }
   },
   methods: {
     handleCheckFile(file) { // 파일 선택시 유효성 검사
       const fileExtension = file.name.split('.').pop().toLowerCase()
+      // 확장자 검사 (hwp 파일만 허용)
       if (file && fileExtension !== 'hwp') {
         this.$message({
           message: '현재는 hwp 파일만 지원중입니다.',
           type: 'warning'
         })
-        this.uploadData.fileList.pop(file)
+        this.$refs.upload.handleRemove(file)
+        return false
       }
-      const isLt500KB = file.size / 1024 / 1024 < 2 // 파일 크기 제한: 2000KB
-      if (!isLt500KB) {
+      // 파일 크기 검사 (2000KB 이하만 허용)
+      const isLt2MB = file.size / 1024 / 1024 < 2
+      if (!isLt2MB) {
         this.$message({
-          message: '1회 최대 업로드 가능 용량: 500kb',
+          message: '1회 최대 업로드 가능 용량: 2000KB',
           type: 'warning'
         })
-        this.uploadData.fileList.pop(file)
+        // onRemove를 호출하여 파일을 삭제
+        this.$refs.upload.handleRemove(file)
+        return false
       }
+      return true
     },
     submitUpload() { // 파일 업로드 처리
       this.$refs.upload.submit()
