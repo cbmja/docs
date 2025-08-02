@@ -1,17 +1,24 @@
 <template>
   <div class="app-container documentation-container">
-    <UploadFile />
+    <el-upload
+      ref="upload"
+      class="upload-demo"
+      action="https://jsonplaceholder.typicode.com/posts/"
+      :auto-upload="false">
+      <el-button slot="trigger" size="small" type="primary">문서 선택</el-button>
+      <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">양식 저장</el-button>
+      <div class="el-upload__tip" slot="tip">jpg/png files with a size less than 500kb</div>
+    </el-upload>
     <TemplateCard :list="list" />
   </div>
 </template>
 
 <script>
-import UploadFile from '@/components/Upload/UploadFile.vue'
 import TemplateCard from '@/components/Template/TemplateCard.vue'
 
 export default {
   name: 'UploadExcel',
-  components: { TemplateCard, UploadFile },
+  components: { TemplateCard },
   data() {
     return {
       list: [
@@ -33,6 +40,10 @@ export default {
         type: 'warning'
       })
       return false
+    },
+    submitUpload() {
+      this.$refs.upload.submit()
+      console.log('upload')
     },
     handleSuccess({ results, header }) {
       this.tableData = results
