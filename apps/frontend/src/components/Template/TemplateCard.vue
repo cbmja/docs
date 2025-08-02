@@ -1,18 +1,20 @@
 <template>
-<div class="template-card-container">
-  <!--  sss upload template list sss  -->
-  <div v-for="(item, index) in list" :key="index" class="template-card-element" @click="handleSelectTemplate(item.id)">
-    <p>{{ item.title }}</p>
+  <div class="template-card-container">
+    <!--  sss upload template list sss  -->
+    <div v-for="(item, index) in list" :key="index" class="template-card-element" @click="handleSelectTemplate(item.id)">
+      <p>{{ item.title }}</p>
+    </div>
+    <!--  eee edit dialog eee  -->
+    <TemplateEditDialog :dialogFormVisible.sync="showModal" :id="templateId" />
+    <!--  eee edit dialog  eee  -->
   </div>
-  <!--  eee upload template list eee  -->
-  <!--  eee edit dialog eee  -->
-  <Dialog :dialogFormVisible="showModal" :id="templateId"/>
-  <!--  eee edit dialog  eee  -->
-</div>
 </template>
 
 <script>
+import TemplateEditDialog from '@/views/template/component/TemplateEditDialog.vue';
+
 export default {
+  components: { TemplateEditDialog },
   props: {
     list: {
       type: Array,
@@ -21,13 +23,8 @@ export default {
   },
   data() {
     return {
-      loading: false,
-      excelData: {
-        header: null,
-        results: null
-      },
-      showModal: false,
-      templateId: String
+      showModal: false, // 다이얼로그 상태 관리
+      templateId: null// 선택된 템플릿 ID
     }
   },
   methods: {
