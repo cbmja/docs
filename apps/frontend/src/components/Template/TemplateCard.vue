@@ -1,6 +1,6 @@
 <template>
   <div class="template-card-container">
-    <div v-for="(item, index) in list" :key="index" class="template-card-element">
+    <div v-for="(item, index) in list" :key="index" class="template-card-element" @click="handleSelectTemplate(item.id)">
       <p>{{ item.title }}</p>
     </div>
   </div>
@@ -23,7 +23,11 @@ export default {
       }
     }
   },
-  methods: {}
+  methods: {
+    handleSelectTemplate(templateId) {
+      console.log(templateId)
+    }
+  }
 }
 </script>
 

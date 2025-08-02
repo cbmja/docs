@@ -1,5 +1,6 @@
 <template>
   <div class="app-container documentation-container">
+<!--  sss template file upload sss  -->
     <el-upload
       ref="upload"
       class="upload-demo"
@@ -12,7 +13,11 @@
     <el-button style="margin-left: 10px;" size="small" type="success" @click="submitUpload">양식 저장</el-button>
       <div class="el-upload__tip" slot="tip">allowed file types: <em style="color: blue;">hwp</em> </div>
     </el-upload>
+<!--  eee template file upload eee  -->
+
+<!--  sss template file list sss  -->
     <TemplateCard :list="list" />
+<!--  eee template file list eee  -->
   </div>
 </template>
 
@@ -25,9 +30,9 @@ export default {
   data() {
     return {
       list: [
-        { title: 'Document 1', desc: 'Description for Document 1' },
-        { title: 'Document 2', desc: 'Description for Document 2' },
-        { title: 'Document 3', desc: 'Description for Document 3' }
+        { id: '1', title: 'Document 1', desc: 'Description for Document 1' },
+        { id: '2', title: 'Document 2', desc: 'Description for Document 2' },
+        { id: '3', title: 'Document 3', desc: 'Description for Document 3' }
       ]
     }
   },
