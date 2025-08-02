@@ -1,9 +1,11 @@
 <template>
+<!--  sss upload template list sss  -->
   <div class="template-card-container">
     <div v-for="(item, index) in list" :key="index" class="template-card-element" @click="handleSelectTemplate(item.id)">
       <p>{{ item.title }}</p>
     </div>
   </div>
+<!--  eee upload template list eee  -->
 </template>
 
 <script>
