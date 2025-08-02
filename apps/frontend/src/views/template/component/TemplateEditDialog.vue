@@ -2,11 +2,15 @@
   <el-dialog
     title="템플릿 양식 생성"
     :visible.sync="dialogFormVisible"
-    width="95%"
+    width="98%"
     :before-close="handleCloseDialog"
     ref="dialog"
+    :top="top"
   >
-    {{ id }} <!-- 아이디를 출력 -->
+    <div style="min-height: 70vh;">
+      {{ id }} <!-- 아이디를 출력 -->
+    </div>
+
   </el-dialog>
 </template>
 
@@ -21,6 +25,11 @@ export default {
     id: {
       type: String,
       required: true
+    }
+  },
+  data() {
+    return {
+      top: '2%'
     }
   },
   methods: {
