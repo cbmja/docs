@@ -1,36 +1,23 @@
 <template>
-  <el-button type="text" @click="handleShowDialog">open a Form nested Dialog</el-button>
-  <el-dialog title="Shipping address" :visible.sync="dialogFormVisible">
-    {{id}}
-  </el-dialog>
+  <didv>
+    <el-dialog title="Shipping address" :visible.sync="dialogFormVisible" >
+      {{ id }} <!-- 아이디를 출력 -->
+    </el-dialog>
+  </didv>
 </template>
+
 <script>
 export default {
+  name: 'Dialog',
   props: {
     dialogFormVisible: Boolean,
-    id: String
+    id: String // 부모로부터 전달받은 id
   },
   data() {
     return {
-
-      dialogTableVisible: false,
-      dialogFormVisible: false,
-      form: {
-        name: '',
-        region: '',
-        date1: '',
-        date2: '',
-        delivery: false,
-        type: [],
-        resource: '',
-        desc: ''
-      },
-      formLabelWidth: '120px'
-    };
-  },methods{
-    handleShowDialog(){
-      dialogTableVisible = true;
+      // eslint-disable-next-line vue/no-dupe-keys
+      dialogFormVisible: false // 초기 상태는 false로 설정, 부모로부터 관리됨
     }
   }
-};
+}
 </script>

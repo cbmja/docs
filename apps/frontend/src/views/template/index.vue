@@ -25,7 +25,7 @@
 import TemplateCard from '@/components/Template/TemplateCard.vue'
 
 export default {
-  name: 'UploadExcel',
+  name: 'TemplateIndexComp',
   components: { TemplateCard },
   data() {
     return {

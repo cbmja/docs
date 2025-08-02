@@ -1,11 +1,14 @@
 <template>
-<!--  sss upload template list sss  -->
-  <div class="template-card-container">
-    <div v-for="(item, index) in list" :key="index" class="template-card-element" @click="handleSelectTemplate(item.id)">
-      <p>{{ item.title }}</p>
-    </div>
+<div class="template-card-container">
+  <!--  sss upload template list sss  -->
+  <div v-for="(item, index) in list" :key="index" class="template-card-element" @click="handleSelectTemplate(item.id)">
+    <p>{{ item.title }}</p>
   </div>
-<!--  eee upload template list eee  -->
+  <!--  eee upload template list eee  -->
+  <!--  eee edit dialog eee  -->
+  <Dialog :dialogFormVisible="showModal" :id="templateId"/>
+  <!--  eee edit dialog  eee  -->
+</div>
 </template>
 
 <script>
@@ -22,12 +25,15 @@ export default {
       excelData: {
         header: null,
         results: null
-      }
+      },
+      showModal: false,
+      templateId: String
     }
   },
   methods: {
     handleSelectTemplate(templateId) {
-      console.log(templateId)
+      this.showModal = true
+      this.templateId = templateId
     }
   }
 }
